@@ -1,0 +1,19 @@
+# Desktop system type: inherits system-cli and composes the desktop features.
+{ inputs, ... }:
+{
+  flake.modules.nixos.system-desktop = {
+    imports = [
+      inputs.self.modules.nixos.system-cli
+      inputs.self.modules.nixos.kde-plasma
+      inputs.self.modules.nixos.umbriel
+      inputs.self.modules.nixos.audio
+      inputs.self.modules.nixos.printing
+      inputs.self.modules.nixos.jellyfin
+      inputs.self.modules.nixos.browser
+      inputs.self.modules.nixos.neomacs
+      inputs.self.modules.nixos.gnome-disk-utility
+      inputs.self.modules.nixos.ghost-tools
+      inputs.self.modules.nixos.gaming
+    ];
+  };
+}
