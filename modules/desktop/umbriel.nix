@@ -23,6 +23,8 @@
     config = {
       programs.umbriel.enable = true;
       environment.systemPackages = [ pkgs.noctalia ];
+      services.gnome.gnome-keyring.enable = true;
+      security.pam.services.sddm.enableGnomeKeyring = true;
 
       # Stock config first, then our settings on top.
       # A ~/.config/umbriel/config.toml would replace this whole file.
@@ -34,6 +36,8 @@
           };
           general.autostart = [ "noctalia" ];
           keybinds = config.ghost.keybinds;
+          input.keyboard.options = "ctrl:nocaps";
+          input.keyboard.layout = "us";
         };
     };
   };
