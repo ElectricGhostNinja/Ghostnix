@@ -14,6 +14,7 @@
         "Mod+Return" = launch "terminal";
         "Mod+B" = launch "browser";
         "Mod+F" = launch "fileManager";
+        "Mod+Ctrl+F" = { action = "spawn ghostty -e spf"; repeat = false; };
         "Mod+T" = launch "editor";
         "Mod+Shift+T" = launch "editor2";
 

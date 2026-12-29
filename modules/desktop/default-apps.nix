@@ -29,8 +29,8 @@
           };
           browser = {
             package = null; # installed by programs/browser.nix
-            command = "firefox";
-            desktop = "firefox.desktop";
+            command = "ladybird";
+            desktop = "ladybird.desktop";
           };
           fileManager = {
             package = inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default;

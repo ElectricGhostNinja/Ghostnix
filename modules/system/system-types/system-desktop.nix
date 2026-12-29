@@ -22,6 +22,7 @@
       inputs.self.modules.nixos.wowup
       inputs.self.modules.nixos.openbattlenet
       inputs.self.modules.nixos.vesktop
+      inputs.self.modules.nixos.superfile
     ];
   };
 }
