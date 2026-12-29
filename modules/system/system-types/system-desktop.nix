@@ -19,6 +19,8 @@
       inputs.self.modules.nixos.gaming
       inputs.self.modules.nixos.lazygit
       inputs.self.modules.nixos.nix-ld
+      inputs.self.modules.nixos.wowup
+      inputs.self.modules.nixos.openbattlenet
     ];
   };
 }

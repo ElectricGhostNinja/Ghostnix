@@ -34,6 +34,8 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    openbnet.url = "github:GloriousEggroll/openbnet/v0.1.1";
   };
 
   outputs = inputs:
