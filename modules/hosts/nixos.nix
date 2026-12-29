@@ -5,8 +5,10 @@
   flake.modules.nixos.nixos = {
     imports = [
       inputs.self.modules.nixos.hardware-ghost
+      inputs.self.modules.nixos.disko-ghost
       inputs.self.modules.nixos.system-desktop
       inputs.self.modules.nixos.ghost
+      inputs.self.modules.nixos.ssh
     ];
 
     networking.hostName = "nixos";

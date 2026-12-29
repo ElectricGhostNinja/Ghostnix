@@ -1,5 +1,5 @@
 # YOUR DEFAULT APPS. Change them here and rebuild.
-#   package: what gets installed
+#   package: what gets installed (null if another module installs it)
 #   command: what the keybind runs
 #   desktop: what opens links and files
 { inputs, ... }:
@@ -13,7 +13,7 @@
       options.ghost.apps = lib.mkOption {
         type = lib.types.attrsOf (lib.types.submodule {
           options = {
-            package = lib.mkOption { type = lib.types.package; };
+            package = lib.mkOption { type = lib.types.nullOr lib.types.package; };
             command = lib.mkOption { type = lib.types.str; };
             desktop = lib.mkOption { type = lib.types.str; };
           };
@@ -28,7 +28,7 @@
             desktop = "com.mitchellh.ghostty.desktop";
           };
           browser = {
-            package = pkgs.firefox;
+            package = null; # installed by programs/browser.nix
             command = "firefox";
             desktop = "firefox.desktop";
           };
@@ -51,7 +51,7 @@
 
         services.gvfs.enable = true; # Trash and network folders in Luciole
 
-        environment.systemPackages = map (app: app.package) (lib.attrValues apps);
+        environment.systemPackages = lib.filter (p: p != null) (map (app: app.package) (lib.attrValues apps));
 
         xdg.mime.defaultApplications =
           open "browser" [ "text/html" "x-scheme-handler/http" "x-scheme-handler/https" ]

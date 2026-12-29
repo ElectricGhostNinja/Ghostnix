@@ -27,11 +27,11 @@ modules/
 │   └── tools/home-manager.nix
 ├── system/
 │   ├── system-types/        # system-cli → system-desktop inheritance
-│   ├── settings/            # boot, locale, networking
-│   └── hardware/ghost.nix   # hardware scan for this machine
+│   ├── settings/            # boot, locale, networking, nix-ld
+│   └── hardware/            # ghost (kernel modules), disko-ghost (disks), amd-gpu
 ├── services/                # audio, printing, jellyfin, optional ssh
-├── desktop/                 # kde-plasma, umbriel
-├── programs/                # browser, neomacs, gnome-disk-utility, ghost-tools, shell
+├── desktop/                 # kde-plasma, umbriel, default apps, keybinds
+├── programs/                # browser, neomacs, gnome-disk-utility, ghost-tools, gaming, shell, lazygit
 ├── users/                   # ghost: account + Home Manager environment
 └── hosts/                   # nixos host = thin feature composition
 ```
@@ -70,6 +70,9 @@ uncomment the `hardwareAcceleration` block in that file.
 `services/ssh.nix` is included but intentionally **not** imported by the host.
 To enable SSH, add `inputs.self.modules.nixos.ssh` to `modules/hosts/nixos.nix`
 and `inputs.self.modules.homeManager.ssh` to `modules/users/ghost.nix`.
+
+`programs/lazygit.nix` bundles lazygit with its config, so it also runs on
+other x86_64 Linux machines with flakes enabled: `nix run .#lazygit`.
 
 ## Using it on this machine
 

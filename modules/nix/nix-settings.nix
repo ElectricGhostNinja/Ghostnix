@@ -6,7 +6,7 @@
       settings = {
         experimental-features = [ "nix-command" "flakes" ];
         auto-optimise-store = false;
-        trusted-users = [ "root" "@wheel" ];
+        trusted-users = [ "root" ];
       };
       gc = {
         automatic = true;

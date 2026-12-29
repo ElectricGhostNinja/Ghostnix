@@ -20,6 +20,11 @@
     # File manager. Keeps its own nixpkgs (unstable), which it is developed against.
     luciole.url = "github:noctalia-dev/luciole/d664822f8de220b2b9262e0adf960dabed0460b1";
 
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     neosimple = {
       url = "github:ElectricGhostNinja/NeoSimple";
       flake = false;

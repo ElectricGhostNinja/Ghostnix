@@ -12,7 +12,7 @@
     users.users.ghost = {
       isNormalUser = true;
       description = "Ghost Ninja";
-      extraGroups = [ "networkmanager" "wheel" ];
+      extraGroups = [ "networkmanager" "wheel" "gamemode" ];
       shell = pkgs.zsh;
     };
 
@@ -24,6 +24,8 @@
       inputs.self.modules.homeManager.shell
       inputs.self.modules.homeManager.browser
       inputs.self.modules.homeManager.neomacs
+      inputs.self.modules.homeManager.mega
+      inputs.self.modules.homeManager.ssh
     ];
 
     home = {

@@ -11,7 +11,6 @@
       qbittorrent
       fastfetch
       nomacs
-      micro
     ];
   };
 }
