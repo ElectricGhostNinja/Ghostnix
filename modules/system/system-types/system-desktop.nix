@@ -9,6 +9,7 @@
       inputs.self.modules.nixos.kde-plasma
       inputs.self.modules.nixos.cosmic
       inputs.self.modules.nixos.umbriel
+      inputs.self.modules.nixos.lact
       inputs.self.modules.nixos.audio
       inputs.self.modules.nixos.printing
       inputs.self.modules.nixos.jellyfin
