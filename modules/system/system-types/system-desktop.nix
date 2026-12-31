@@ -5,7 +5,9 @@
     imports = [
       inputs.self.modules.nixos.system-cli
       inputs.self.modules.nixos.external-drives
+      inputs.self.modules.nixos.login
       inputs.self.modules.nixos.kde-plasma
+      inputs.self.modules.nixos.cosmic
       inputs.self.modules.nixos.umbriel
       inputs.self.modules.nixos.audio
       inputs.self.modules.nixos.printing
@@ -23,6 +25,9 @@
       inputs.self.modules.nixos.openbattlenet
       inputs.self.modules.nixos.vesktop
       inputs.self.modules.nixos.superfile
+      inputs.self.modules.nixos.kdeconnect
+      inputs.self.modules.nixos.input-remapper
+      inputs.self.modules.nixos.antimicrox
     ];
   };
 }

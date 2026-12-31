@@ -8,8 +8,14 @@
       inputs.self.modules.nixos.disko-ghost
       inputs.self.modules.nixos.system-desktop
       inputs.self.modules.nixos.ghost
-      inputs.self.modules.nixos.ssh
     ];
+
+    # Desktop switches: true = on, false = off. Rebuild to apply.
+    ghost.desktop = {
+      plasma.enable = true;
+      cosmic.enable = true;
+      umbriel.enable = true;
+    };
 
     networking.hostName = "nixos";
     system.stateVersion = "26.11";

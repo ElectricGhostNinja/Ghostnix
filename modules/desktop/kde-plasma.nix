@@ -1,14 +1,13 @@
-# KDE Plasma 6 session on X11 with SDDM.
+# KDE Plasma 6. Switch: `ghost.desktop.plasma.enable`.
 { ... }:
 {
-  flake.modules.nixos.kde-plasma = { pkgs, ... }: {
-    # Plasma ships Kate (and KWrite) unless excluded.
-    environment.plasma6.excludePackages = [ pkgs.kdePackages.kate ];
+  flake.modules.nixos.kde-plasma = { config, lib, pkgs, ... }: {
+    options.ghost.desktop.plasma.enable = lib.mkEnableOption "the KDE Plasma desktop";
 
-    services = {
-      xserver.enable = true;
-      displayManager.sddm.enable = true;
-      desktopManager.plasma6.enable = true;
+    config = lib.mkIf config.ghost.desktop.plasma.enable {
+      # Plasma ships Kate (and KWrite) unless excluded.
+      environment.plasma6.excludePackages = [ pkgs.kdePackages.kate ];
+      services.desktopManager.plasma6.enable = true;
     };
   };
 }

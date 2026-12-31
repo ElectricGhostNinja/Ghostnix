@@ -15,12 +15,14 @@
   {
     imports = [ inputs.self.modules.nixos.default-apps ];
 
+    options.ghost.desktop.umbriel.enable = lib.mkEnableOption "the Umbriel compositor";
+
     options.ghost.keybinds = lib.mkOption {
       type = lib.types.attrsOf lib.types.anything;
       default = { };
     };
 
-    config = {
+    config = lib.mkIf config.ghost.desktop.umbriel.enable {
       programs.umbriel.enable = true;
       environment.systemPackages = [ pkgs.noctalia ];
       services.gnome.gnome-keyring.enable = true;

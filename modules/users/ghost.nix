@@ -25,7 +25,6 @@
       inputs.self.modules.homeManager.browser
       inputs.self.modules.homeManager.neomacs
       inputs.self.modules.homeManager.mega
-      inputs.self.modules.homeManager.ssh
     ];
 
     home = {

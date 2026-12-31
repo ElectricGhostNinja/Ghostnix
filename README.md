@@ -1,7 +1,7 @@
 # Ghostnix
 
 A **dendritic** NixOS configuration for the `nixos` desktop (user `ghost`,
-KDE Plasma 6, btrfs, systemd-boot).
+KDE Plasma 6, COSMIC and Umbriel, btrfs, systemd-boot).
 
 ## What "dendritic" means here
 
@@ -30,7 +30,7 @@ modules/
 │   ├── settings/            # boot, locale, networking, nix-ld
 │   └── hardware/            # ghost (kernel modules), disko-ghost (disks), amd-gpu
 ├── services/                # audio, printing, jellyfin, optional ssh
-├── desktop/                 # kde-plasma, umbriel, default apps, keybinds
+├── desktop/                 # login, kde-plasma, cosmic, umbriel, default apps, keybinds
 ├── programs/                # browser, neomacs, gnome-disk-utility, ghost-tools, gaming, shell, lazygit
 ├── users/                   # ghost: account + Home Manager environment
 └── hosts/                   # nixos host = thin feature composition
@@ -56,8 +56,13 @@ nix eval .#modules.homeManager --apply builtins.attrNames --json
 2. Add `inputs.self.modules.nixos.<aspect>` to the appropriate system type in
    `modules/system/system-types/` or to `modules/hosts/nixos.nix`.
 
+## Desktop switches
+
+Set `ghost.desktop.{plasma,cosmic,umbriel}.enable` in `modules/hosts/nixos.nix`,
+rebuild, then pick a session on the SDDM login screen. At least one must be on.
+
 `desktop/umbriel.nix` adds Umbriel to the SDDM session chooser, autostarts
-Noctalia in it, and uses Konsole as its terminal.
+Noctalia in it, and uses Ghostty as its terminal.
 
 `programs/neomacs.nix` packages NEO Emacs 0.0.23 from the upstream Linux
 tarball (with `autoPatchelfHook` for its shared libraries) and exposes both
