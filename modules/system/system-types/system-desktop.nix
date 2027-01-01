@@ -29,6 +29,7 @@
       inputs.self.modules.nixos.kdeconnect
       inputs.self.modules.nixos.input-remapper
       inputs.self.modules.nixos.antimicrox
+      inputs.self.modules.nixos.flydigi
     ];
   };
 }

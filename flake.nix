@@ -36,6 +36,8 @@
     };
 
     openbnet.url = "github:GloriousEggroll/openbnet/v0.1.1";
+
+    padctl.url = "github:BANANASJIM/padctl";
   };
 
   outputs = inputs:

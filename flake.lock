@@ -41,6 +41,24 @@
         "type": "github"
       }
     },
+    "flake-utils": {
+      "inputs": {
+        "systems": "systems"
+      },
+      "locked": {
+        "lastModified": 1731533236,
+        "narHash": "sha256-l0KFg5HjrsfsO/JpG+r7fRrqm12kzFHyUHqHCVpMMbI=",
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "rev": "11707dc2f618dd54ca8739b309ec4fc024de578b",
+        "type": "github"
+      },
+      "original": {
+        "owner": "numtide",
+        "repo": "flake-utils",
+        "type": "github"
+      }
+    },
     "home-manager": {
       "inputs": {
         "nixpkgs": [
@@ -157,6 +175,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1781454065,
+        "narHash": "sha256-d2xfDjnfRuf/xYGdu9VVRHiav/2w5hDL/5cw2TuVAXw=",
+        "owner": "nixos",
+        "repo": "nixpkgs",
+        "rev": "9eac87a12312b8f60dd52e1c6e1a265f6fc7f5fc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nixos",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "openbnet": {
       "inputs": {
         "nixpkgs": "nixpkgs_3",
@@ -174,6 +208,25 @@
         "owner": "GloriousEggroll",
         "ref": "v0.1.1",
         "repo": "openbnet",
+        "type": "github"
+      }
+    },
+    "padctl": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4",
+        "zig2nix": "zig2nix"
+      },
+      "locked": {
+        "lastModified": 1797301152,
+        "narHash": "sha256-jqvT+FZiqPpU3PcVvhm/tP0Pq8ZPIWK6q3VsD1Ihc/8=",
+        "owner": "BANANASJIM",
+        "repo": "padctl",
+        "rev": "0ffe52574a411c24c84646c31b923c9fb0411523",
+        "type": "github"
+      },
+      "original": {
+        "owner": "BANANASJIM",
+        "repo": "padctl",
         "type": "github"
       }
     },
@@ -204,6 +257,7 @@
         "neosimple": "neosimple",
         "nixpkgs": "nixpkgs_2",
         "openbnet": "openbnet",
+        "padctl": "padctl",
         "radley-zsh": "radley-zsh"
       }
     },
@@ -225,6 +279,43 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "systems": {
+      "locked": {
+        "lastModified": 1681028828,
+        "narHash": "sha256-Vy1rq5AaRuLzOxct8nz4T6wlgyUR7zLU309k9mBC768=",
+        "owner": "nix-systems",
+        "repo": "default",
+        "rev": "da67096a3b9bf56a91d16901293e51ba5b49a27e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-systems",
+        "repo": "default",
+        "type": "github"
+      }
+    },
+    "zig2nix": {
+      "inputs": {
+        "flake-utils": "flake-utils",
+        "nixpkgs": [
+          "padctl",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1781498829,
+        "narHash": "sha256-CtE+fIW6U/u1SU30S0MkUvxjtDCIe4n1IyuaafAoaw4=",
+        "owner": "Cloudef",
+        "repo": "zig2nix",
+        "rev": "4339ae12b06705c9367de4ea1b01ff633c45d763",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Cloudef",
+        "repo": "zig2nix",
         "type": "github"
       }
     }
