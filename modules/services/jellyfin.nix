@@ -7,12 +7,15 @@
       enable = true;
       openFirewall = true;
 
-      # Optional VAAPI hardware transcoding on AMD/Intel iGPUs:
-      # hardwareAcceleration = {
-      #   enable = true;
-      #   type = "vaapi";
-      #   device = "/dev/dri/renderD128";
-      # };
+      # VAAPI hardware transcoding (AMD RX 9070 XT, renderD128).
+      hardwareAcceleration = {
+        enable = true;
+        type = "vaapi";
+        device = "/dev/dri/renderD128";
+      };
     };
+
+    # Ensure the external media drive is mounted before Jellyfin starts/scans.
+    systemd.services.jellyfin.unitConfig.RequiresMountsFor = [ "/mnt/Media-2" ];
   };
 }
