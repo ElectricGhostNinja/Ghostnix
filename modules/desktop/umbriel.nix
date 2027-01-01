@@ -41,6 +41,12 @@
           input.keyboard.options = "ctrl:nocaps";
           input.keyboard.layout = "us";
         };
+
+      # Noctalia shell defaults (~/.config/noctalia/config.toml overrides).
+      environment.etc."xdg/noctalia/config.toml".source =
+        (pkgs.formats.toml { }).generate "noctalia-config.toml" {
+          widget.clock.format = "{:%-I:%M %p}";
+        };
     };
   };
 }
