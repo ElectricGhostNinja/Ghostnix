@@ -5,6 +5,7 @@
 {
   flake.modules.nixos.umbriel = { config, lib, pkgs, ... }:
   let
+    umbrielPackage = inputs.nixpkgs-unstable.legacyPackages.${pkgs.stdenv.hostPlatform.system}.umbriel;
     # Stock config minus "tap Super for the launcher", which gets in the way
     # of other Super shortcuts. The launcher is bound in keybinds.nix.
     stockConfig = pkgs.runCommand "umbriel-stock.toml" { } ''
@@ -24,6 +25,7 @@
 
     config = lib.mkIf config.ghost.desktop.umbriel.enable {
       programs.umbriel.enable = true;
+      programs.umbriel.package = umbrielPackage;
       environment.systemPackages = [ pkgs.noctalia ];
       services.gnome.gnome-keyring.enable = true;
       security.pam.services.sddm.enableGnomeKeyring = true;
@@ -38,6 +40,9 @@
           };
           general.autostart = [ "noctalia" ];
           keybinds = config.ghost.keybinds;
+          # Let X11/XWayland apps (e.g. Steam virtual controller via XTest)
+          # control the desktop without the per-session permission prompt.
+          input.x11_input_allow = true;
           input.keyboard.options = "ctrl:nocaps";
           input.keyboard.layout = "us";
         };
